@@ -2,7 +2,7 @@
 
 Right-click a filename in an Obsidian Bases table and choose **Make a copy**. The copy appears beside the original in the same folder. You can stay in the table and keep working.
 
-[Latest release](https://github.com/ikkp/obsidian-duplicate-link-file/releases/latest) · [Installation](#installation) · [Report a problem](https://github.com/ikkp/obsidian-duplicate-link-file/issues/new/choose) · [Verify a download](SECURITY.md)
+[Add to Obsidian](https://community.obsidian.md/plugins/duplicate-link-file) · [Latest release](https://github.com/ikkp/obsidian-duplicate-link-file/releases/latest) · [Installation](#installation) · [Report a problem](https://github.com/ikkp/obsidian-duplicate-link-file/issues/new/choose) · [Verify a download](SECURITY.md)
 
 ![A project dashboard with Make a copy highlighted in the context menu of an embedded Bases table.](./docs/bases-menu.png)
 
@@ -35,7 +35,7 @@ The timestamp example assumes a copy made at 08:15:30 on December 16, 2026. If t
 
 ## Installation
 
-**Community plugins** · Once listed, open **Settings → Community plugins → Browse**, search for **Make a Copy in Bases**, install it and enable it.
+**Community plugins** · Open **Settings → Community plugins → Browse**, search for **Make a Copy in Bases**, install it and enable it.
 
 **Manual installation** · Download `main.js` and `manifest.json` from the [same release](https://github.com/ikkp/obsidian-duplicate-link-file/releases/latest). Place both in `.obsidian/plugins/duplicate-link-file/` in your vault. If you use a custom configuration folder, substitute it for `.obsidian`. Restart Obsidian and enable **Make a Copy in Bases**.
 
