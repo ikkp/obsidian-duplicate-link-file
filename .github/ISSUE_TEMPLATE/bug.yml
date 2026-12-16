@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a problem with the menu, filename or copied file.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional filenames. Remove private notes and vault paths.
+  - type: input
+    id: versions
+    attributes:
+      label: Obsidian, plugin and operating system versions
+    validations:
+      required: true
+  - type: dropdown
+    id: location
+    attributes:
+      label: Where did you open the menu?
+      options:
+        - Bases table
+        - Embedded Base
+        - Internal link
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include an example source filename and any existing copies.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true

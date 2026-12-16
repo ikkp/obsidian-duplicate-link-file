@@ -1,0 +1,13 @@
+# Changelog
+
+## [1.1.0](https://github.com/ikkp/obsidian-duplicate-link-file/releases/tag/1.1.0) · 2026-12-16
+
+First public release of **Make a Copy in Bases**, previously distributed privately as Duplicate File from Link.
+
+- Choose **Make a copy** on a filename in a Bases table or an internal link.
+- Keep the original in place and use the next available number or a fresh 14-digit timestamp.
+- Resolve the selected file through Obsidian and serialize repeated requests.
+- Leave the built-in File Explorer command untouched.
+- Use English notices and retain the existing `duplicate-link-file` ID.
+
+[Installation and usage](https://github.com/ikkp/obsidian-duplicate-link-file#installation) · [Verify both downloads](https://github.com/ikkp/obsidian-duplicate-link-file/blob/1.1.0/SECURITY.md) · [Freeware license](https://github.com/ikkp/obsidian-duplicate-link-file/blob/1.1.0/LICENSE)

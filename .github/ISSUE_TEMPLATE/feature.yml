@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a change to the copy workflow.
+title: "[Request] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Use a fictional example and omit private notes.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How would you like the plugin to behave?
+    validations:
+      required: true
