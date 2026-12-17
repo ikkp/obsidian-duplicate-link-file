@@ -10,11 +10,11 @@ class TFile {
     this.basename = this.extension ? this.name.slice(0, -this.extension.length - 1) : this.name;
   }
 }
-class Plugin { registerEvent(ref) { this.ref = ref; } }
+class Plugin { addSettingTab(tab) { this.tab = tab; } registerEvent(ref) { this.ref = ref; } }
 class Notice { constructor(text) { notices.push(text); } }
 const load = Module._load;
 Module._load = function (id, ...args) {
-  return id === 'obsidian' ? { Plugin, TFile, Notice } : load.call(this, id, ...args);
+  return id === 'obsidian' ? { Plugin, TFile, Notice, PluginSettingTab:class {} } : load.call(this, id, ...args);
 };
 const Copy = require('../main.js');
 Module._load = load;
@@ -41,6 +41,22 @@ function setup(path = 'Folder/Brief.md') {
   const plugin = new Copy();
   plugin.app = {vault, workspace: {on(event, fn) { handlers[event] = fn; return event; }}};
   plugin.onload();
+  const anchors = [];
+  plugin.tab.containerEl = {
+    empty() { anchors.length = 0; },
+    createSpan() {},
+    createEl(tag, props) {
+      if (tag === 'a') anchors.push(props.href);
+      return this;
+    }
+  };
+  plugin.tab.display();
+  plugin.tab.display();
+  assert.deepEqual(anchors, [
+    "https://github.com/ikkp/obsidian-duplicate-link-file",
+    "https://github.com/ikkp/obsidian-duplicate-link-file/issues/new?template=bug.yml",
+    "https://github.com/ikkp/obsidian-duplicate-link-file/issues/new?title=%5BFeedback%5D%20"
+]);
   assert.equal(plugin.ref, 'file-menu');
   function menu() {
     return { items: [], addItem(setup) {

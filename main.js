@@ -35,7 +35,7 @@ https://github.com/ikkp/obsidian-duplicate-link-file/releases
 https://github.com/ikkp
 */
 
-const { Plugin, Notice, TFile } = require('obsidian');
+const { Plugin, PluginSettingTab, Notice, TFile } = require('obsidian');
 
 const TIMESTAMP = /-\d{14}$/;
 const MAX_ATTEMPTS = 10000;
@@ -56,8 +56,31 @@ function candidate(file, start, index) {
   return folder + name + (file.extension ? '.' + file.extension : '');
 }
 
+function showFeedback(container) {
+  const links = container.createEl('p');
+  const repo = 'https://github.com/ikkp/obsidian-duplicate-link-file';
+  for (const [label, path] of [
+    ['Star on GitHub', ''],
+    ['Report a bug', '/issues/new?template=bug.yml'],
+    ['Share feedback', '/issues/new?title=%5BFeedback%5D%20']
+  ]) {
+    if (path) links.createSpan({text: ' · '});
+    links.createEl('a', {text: label, href: repo + path,
+      cls: 'external-link', attr: {target: '_blank', rel: 'noopener noreferrer'}});
+  }
+  container.createEl('small', {text: 'GitHub reports and feedback are public. Leave out personal information and note content.'});
+}
+
+class CopySettings extends PluginSettingTab {
+  display() {
+    this.containerEl.empty();
+    showFeedback(this.containerEl);
+  }
+}
+
 module.exports = class DuplicateFromLinkPlugin extends Plugin {
   onload() {
+    this.addSettingTab(new CopySettings(this.app, this));
     const seen = new WeakSet();
     let pending = Promise.resolve();
     this.registerEvent(this.app.workspace.on('file-menu', (menu, file, source) => {

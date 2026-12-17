@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1](https://github.com/ikkp/obsidian-duplicate-link-file/releases/tag/1.1.1)
+
+Plugin settings now include GitHub links to star the project, report bugs and share feedback.
+
 ## [1.1.0](https://github.com/ikkp/obsidian-duplicate-link-file/releases/tag/1.1.0) · 2026-12-16
 
 First public release of **Make a Copy in Bases**, previously distributed privately as Duplicate File from Link.

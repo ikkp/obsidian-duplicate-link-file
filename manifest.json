@@ -1,7 +1,7 @@
 {
   "id": "duplicate-link-file",
   "name": "Make a Copy in Bases",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.9.10",
   "description": "Copy a note or attachment from a Bases table or an internal link. Keep it in the same folder with a new number or timestamp.",
   "author": "ikkp",

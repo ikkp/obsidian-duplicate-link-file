@@ -2,7 +2,9 @@
 
 Right-click a filename in an Obsidian Bases table and choose **Make a copy**. The copy appears beside the original in the same folder. You can stay in the table and keep working.
 
-[Add to Obsidian](https://community.obsidian.md/plugins/duplicate-link-file) · [Latest release](https://github.com/ikkp/obsidian-duplicate-link-file/releases/latest) · [Installation](#installation) · [Report a problem](https://github.com/ikkp/obsidian-duplicate-link-file/issues/new/choose) · [Verify a download](SECURITY.md)
+[Add to Obsidian](https://community.obsidian.md/plugins/duplicate-link-file) · [Latest release](https://github.com/ikkp/obsidian-duplicate-link-file/releases/latest) · [Installation](#installation) · [Verify a download](SECURITY.md)
+
+[Star on GitHub](https://github.com/ikkp/obsidian-duplicate-link-file) · [Report a bug](https://github.com/ikkp/obsidian-duplicate-link-file/issues/new?template=bug.yml) · [Share feedback](https://github.com/ikkp/obsidian-duplicate-link-file/issues/new?title=%5BFeedback%5D%20)
 
 ![A project dashboard with Make a copy highlighted in the context menu of an embedded Bases table.](./docs/bases-menu.png)
 
