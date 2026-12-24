@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2](https://github.com/ikkp/obsidian-duplicate-link-file/releases/tag/1.1.2)
+
+Restore Make a copy in standalone and embedded Bases on Obsidian 1.16.2. Skip Base definitions and leave the native File Explorer command in place.
+
 ## [1.1.1](https://github.com/ikkp/obsidian-duplicate-link-file/releases/tag/1.1.1)
 
 Plugin settings now include GitHub links to star the project, report bugs and share feedback.

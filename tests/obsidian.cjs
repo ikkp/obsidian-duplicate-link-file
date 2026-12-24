@@ -87,9 +87,8 @@ test('one action on the resolved file, including a link inside a Base', () => {
   assert.equal(action.icon, 'files');
   assert.equal(action.section, 'action');
   assert.equal(show('bases-context-menu').items.length, 1);
-  for (const source of ['file-explorer-context-menu', 'canvas-menu', 'graph-context-menu', 'unknown']) {
-    assert.equal(show(source).items.length, 0);
-  }
+  assert.equal(show('file-explorer').items.length, 0);
+  assert.equal(show('bases-context-menu', new TFile('List.base')).items.length, 0);
   for (const invalid of [null, {}, [file], {path:'Folder'}]) {
     assert.equal(show('link-context-menu', invalid).items.length, 0);
   }
@@ -150,4 +149,27 @@ test('a failed copy does not block the next one or leak paths', async () => {
   vault.copy = original;
   await click();
   assert.equal(written.length, 1);
+});
+
+for (const [context, source] of [
+  ['standalone Base', 'bases-context-menu'],
+  ['embedded Base', 'synthetic-embedded-source'],
+  ['internal link', 'link-context-menu']
+]) {
+  test(context + ' copies the resolved file', async () => {
+    const {show, written} = setup();
+    const menu = show(source);
+    assert.equal(menu.items.length, 1);
+    await menu.items[0].click();
+    assert.deepEqual(written, ['Folder/Brief 1.md']);
+  });
+}
+
+test('README matches feedback links checked on settings reopen', () => {
+  setup();
+  const readme = require('node:fs').readFileSync(require.resolve('../README.md'), 'utf8');
+  const repo = 'https://github.com/ikkp/obsidian-duplicate-link-file';
+  assert(readme.includes('[Star on GitHub](' + repo + ')'));
+  assert(readme.includes('[Report a bug](' + repo + '/issues/new?template=bug.yml)'));
+  assert(readme.includes('[Share feedback](' + repo + '/issues/new?title=%5BFeedback%5D%20)'));
 });

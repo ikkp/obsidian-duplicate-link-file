@@ -84,8 +84,10 @@ module.exports = class DuplicateFromLinkPlugin extends Plugin {
     const seen = new WeakSet();
     let pending = Promise.resolve();
     this.registerEvent(this.app.workspace.on('file-menu', (menu, file, source) => {
-      if (source !== 'bases-context-menu' && source !== 'link-context-menu') return;
+      // Bases may emit different file-menu sources across Obsidian versions.
       if (!(file instanceof TFile) || seen.has(menu)) return;
+      // Leave the native File Explorer copy command alone; never copy a Base definition.
+      if (source === 'file-explorer' || file.extension.toLowerCase() === 'base') return;
       seen.add(menu);
       const path = file.path;
       menu.addItem(item => item
